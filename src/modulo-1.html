@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programa de Formación Ramar · Módulo 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: cálido y claro, como un buen jefe de cocina que explica el porqué antes del cómo.
+IDEA: un programa de formación formal, con portada, mapa, lecciones con objetivo y resumen, y constancia al final.
+PICTURE: el comedor como mapa de memoria; cada lección es una hoja grande con un ejemplo real.
+COLOUR and TYPE: blanco dominante, negro Ramar para contraste, dorado como acento. Montserrat + Oswald.
+LAYOUT: una columna para celular, barra de avance arriba, botones grandes abajo.
+*/
+:root{color-scheme:light;--ink:#141414;--char:#2b2b2b;--mid:#6b6b6b;--line:#e2e0db;--soft:#f4f3f0;--accent:#b8893a;--ok:#2f7a4a;--bad:#a8432f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#fff;color:var(--char);font:17px/1.55 Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+header{position:sticky;top:0;background:#fff;z-index:5;border-bottom:1px solid var(--line);padding:10px 18px 8px}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:640px;margin:0 auto;gap:10px}
+.top img{height:28px}
+.top span{font:500 12px Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);text-align:right}
+.bar{max-width:640px;margin:8px auto 0;height:6px;background:var(--soft);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}
+main{max-width:640px;margin:0 auto;padding:22px 18px 130px}
+.step{display:none}.step.on{display:block}
+.k{font:500 13px Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
+h1{font-weight:800;font-size:34px;line-height:1.08;color:var(--ink);margin:6px 0 14px}
+h2{font-weight:800;font-size:27px;line-height:1.14;color:var(--ink);margin:0 0 12px}
+h3{font-weight:700;font-size:18px;color:var(--ink);margin:18px 0 6px}
+p{margin:0 0 12px}
+.cover{border-left:10px solid var(--ink);padding-left:16px;margin:6px 0 20px}
+.cover img{height:62px;margin-bottom:22px}
+.obj{background:var(--soft);border-radius:12px;padding:12px 14px;margin:0 0 16px;font-size:15px}
+.obj b{display:block;font:600 12px Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);margin-bottom:2px}
+.sum{border-top:2px solid var(--ink);margin-top:18px;padding-top:10px;font-size:15px}
+.sum b{font:600 13px Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.map{list-style:none;padding:0;margin:10px 0}
+.map li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;align-items:start;border:2px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.map li.now{border-color:var(--ink)}
+.map .n{width:54px;height:54px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font:600 24px Oswald,sans-serif;color:var(--mid)}
+.map li.now .n{background:var(--ink);color:#fff}
+.map b{display:block;color:var(--ink)}
+.map small{display:block;font-size:13px;color:var(--mid)}
+.tag{display:inline-block;font:600 11px Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:10px;background:var(--accent);color:#fff;margin-left:4px;vertical-align:2px}
+.tag.off{background:var(--line);color:var(--mid)}
+.letter{border-left:4px solid var(--accent);padding:4px 0 4px 14px;margin:14px 0;font-size:16px}
+.letter .sig{font-weight:700;color:var(--ink);margin-top:8px;font-size:15px}
+.letter .sig span{display:block;font-weight:400;color:var(--mid);font-size:13px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.fact{background:var(--soft);border-radius:10px;padding:12px}
+.fact b{display:block;font:600 26px Oswald,sans-serif;color:var(--ink);line-height:1}
+.fact small{font-size:13px;color:var(--mid)}
+.q{background:var(--soft);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:10px 12px;margin:0 0 8px;font-size:15px}
+.why{list-style:none;padding:0;margin:10px 0}
+.why li{border-bottom:1px solid var(--line);padding:12px 0}
+.why b{display:block;color:var(--ink);font-size:18px;margin-bottom:2px}
+.why span{font-size:15px}
+.moments{list-style:none;padding:0;margin:8px 0;counter-reset:m}
+.moments li{counter-increment:m;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.moments li::before{content:counter(m);width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;font:600 20px Oswald,sans-serif;display:grid;place-items:center}
+.moments b{display:block;color:var(--ink);font-size:17px}
+.moments span{font-size:15px}
+.pair{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:10px}
+.pair div{padding:10px 12px;font-size:15px}
+.pair .no{background:#fbefec}.pair .si{background:#eef5ef}
+.pair .no::before{content:"No: ";font-weight:700;color:var(--bad)}
+.pair .si::before{content:"Mejor: ";font-weight:700;color:var(--ok)}
+.steps4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.steps4 div{border:2px solid var(--ink);border-radius:12px;padding:12px}
+.steps4 b{display:block;font:600 20px Oswald,sans-serif;color:var(--ink);text-transform:uppercase;letter-spacing:.04em}
+.steps4 span{font-size:14px}
+.note{background:var(--ink);color:#fff;border-radius:12px;padding:14px 16px;margin:14px 0;font-size:15px}
+.note b{color:var(--accent)}
+ul.chk{list-style:none;padding:0;margin:8px 0}
+ul.chk li{position:relative;padding:6px 0 6px 30px;font-size:16px}
+ul.chk li::before{content:"";position:absolute;left:0;top:10px;width:16px;height:16px;border:2px solid var(--ink);border-radius:3px}
+.palace{list-style:none;padding:0;margin:10px 0}
+.palace li{border:2px solid var(--ink);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.palace .pl{font:600 13px Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.palace b{display:block;color:var(--ink);font-size:18px;margin:2px 0}
+.palace span{font-size:15px}
+.slot{display:flex;gap:10px;align-items:center;border:2px dashed var(--line);border-radius:12px;padding:12px;margin-bottom:8px;min-height:52px;font-size:15px}
+.slot b{font:600 13px Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);flex:0 0 96px}
+.slot.ok{border-style:solid;border-color:var(--ok);background:#eef5ef}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{font:600 16px Montserrat,sans-serif;min-height:46px;padding:10px 16px;border-radius:24px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.chip.bad{border-color:var(--bad);background:#fbefec}
+.chip:disabled{opacity:.3}
+.opt{display:block;width:100%;text-align:left;font:500 16px Montserrat,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:12px;padding:13px 14px;margin:0 0 8px;min-height:48px;cursor:pointer}
+.opt.right{border-color:var(--ok);background:#eef5ef}
+.opt.wrong{border-color:var(--bad);background:#fbefec}
+.fb{display:none;font-size:15px;padding:10px 12px;border-radius:10px;background:var(--soft);margin-top:4px}
+.fb.on{display:block}
+.score{font:600 64px Oswald,sans-serif;color:var(--ink);line-height:1;margin:6px 0}
+label{display:block;font-weight:600;color:var(--ink);margin:14px 0 6px}
+input[type=text]{width:100%;font:16px Montserrat,sans-serif;padding:12px;border:2px solid var(--line);border-radius:10px}
+input[type=text]:focus{outline:none;border-color:var(--ink)}
+.commit{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:15px}
+.commit input{width:22px;height:22px;margin-top:2px;accent-color:var(--ink);flex:none}
+.spaced{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
+.spaced div{background:var(--soft);border-radius:10px;padding:10px 6px;text-align:center;font-size:13px}
+.spaced b{display:block;font:600 22px Oswald,sans-serif;color:var(--ink)}
+.cert{border:2px solid var(--ink);border-radius:6px;padding:22px 18px;margin:14px 0;text-align:center;position:relative}
+.cert::before{content:"";position:absolute;inset:6px;border:1px solid var(--accent);border-radius:3px;pointer-events:none}
+.cert img{height:46px;margin-bottom:10px}
+.cert .t{font:600 13px Oswald,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.cert .nm{font-weight:800;font-size:24px;color:var(--ink);margin:10px 0 6px;line-height:1.2}
+.cert p{font-size:14px;margin:0 0 6px}
+.cert .meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px;font-size:12px;color:var(--mid)}
+.cert .meta b{display:block;color:var(--ink);font-size:14px;overflow-wrap:anywhere}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
+nav .in{max-width:640px;margin:0 auto;display:flex;gap:10px}
+.btn{flex:1;min-height:50px;border-radius:12px;font:700 16px Montserrat,sans-serif;border:2px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 12px}
+.btn.ghost{background:#fff;color:var(--ink);flex:0 0 34%}
+.btn:disabled,.btn[aria-disabled=true]{opacity:.35;cursor:default}
+.btn:focus-visible,.opt:focus-visible,.chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wide{width:100%;margin-top:10px}
+.reg{background:#1f5c3b;border-color:#1f5c3b}
+.small{font-size:13px;color:var(--mid)}
+.who{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:15px;margin:8px 0}
+.who b{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media print{header,nav,.noprint{display:none!important}.step{display:none!important}#s-cert{display:block!important}main{padding:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><img src="LOGO" alt="Ramar"><span>Formación Ramar · Módulo 1</span></div>
+  <div class="bar"><i id="prog"></i></div>
+</header>
+
+<main>
+<!-- 0 Portada -->
+<section class="step" id="s0">
+  <div class="cover">
+    <img src="LOGO" alt="Ramar · Bienestar para su fuerza laboral">
+    <p class="k">Programa de Formación Ramar</p>
+    <h1>Servicio con hospitalidad</h1>
+    <p>Módulo 1 · Trato al comensal</p>
+  </div>
+  <div class="who" id="whoBox"></div>
+  <div class="letter">
+    <p>Bienvenida, bienvenido a este programa. En Ramar decimos que damos <b>bienestar para la fuerza laboral</b> de nuestros clientes. La comida es una parte; la otra es cómo la servimos. Este programa es para que todas y todos sepamos hacerlo de la mejor manera, y para que lo que aprendas te sirva aquí y en cualquier trabajo.</p>
+    <div class="sig">Alfredo Desentis<span>Dirección General · Comedor Industrial Ramar</span></div>
+  </div>
+</section>
+
+<!-- 1 Mapa -->
+<section class="step">
+  <p class="k">El programa</p>
+  <h2>Tres módulos para un mejor servicio</h2>
+  <ol class="map">
+    <li class="now"><div class="n">1</div><div><b>Trato al comensal <span class="tag">Hoy</span></b><small>Por qué importa el trato, cómo recibir, servir, resolver y despedir, y qué hacer con una queja. 25 minutos.</small></div></li>
+    <li><div class="n">2</div><div><b>Higiene y control de plagas <span class="tag off">Próximo</span></b><small>Lavado de utensilios, alimentos protegidos, basura y avistamientos.</small></div></li>
+    <li><div class="n">3</div><div><b>Línea, porciones y presentación <span class="tag off">Próximo</span></b><small>Montaje a tiempo, roles en la línea, báscula y temperatura.</small></div></li>
+  </ol>
+  <h3>Cómo funciona este módulo</h3>
+  <ul class="chk">
+    <li>Ocho lecciones cortas, cada una con su objetivo y un resumen.</li>
+    <li>Un ejercicio de memoria para que no se olvide.</li>
+    <li>Un repaso de diez preguntas. Se aprueba con ocho.</li>
+    <li>Al final recibes tu constancia y registras tu capacitación con tu firma.</li>
+  </ul>
+</section>
+
+<!-- 2 Porqué -->
+<section class="step">
+  <p class="k">Lección 1</p>
+  <h2>Por qué el trato importa tanto</h2>
+  <div class="obj"><b>Objetivo</b>Entender qué significa la hora de la comida para cada comensal y por qué nuestro trato es parte del servicio.</div>
+  <ul class="why">
+    <li><b>Es su único descanso del día</b><span>Para la mayoría, la hora de la comida es el único momento en que paran. Si los atendemos bien, regresan a trabajar con mejor ánimo. Si los tratamos mal, se llevan ese mal rato toda la tarde.</span></li>
+    <li><b>Son clientes, no visitas</b><span>Cada comida la pagan entre la empresa y el propio colaborador. Es decir, cada persona que llega a la barra está pagando por lo que le servimos, y merece el trato de un cliente.</span></li>
+    <li><b>El trato también se come</b><span>La misma comida sabe mejor cuando te la sirven con amabilidad. Un buen guisado servido de mala gana se recuerda como mala comida.</span></li>
+    <li><b>Nuestro trabajo depende de esto</b><span>La empresa nos contrata y cada cierto tiempo pregunta a su gente cómo la atendemos. Lo que contestan decide si seguimos en ese comedor. Atender bien es cuidar nuestro empleo y el de nuestras compañeras.</span></li>
+    <li><b>Atender bien es un oficio</b><span>No depende de tener buen o mal día. Se aprende, se practica y se nota. Por eso existe este programa.</span></li>
+  </ul>
+  <div class="sum"><b>Para recordar.</b> La hora de la comida es su descanso, ellos pagan por el servicio, el trato se come y de él depende nuestro trabajo.</div>
+</section>
+
+<!-- 3 Lo que dijeron -->
+<section class="step">
+  <p class="k">Lección 2</p>
+  <h2>Lo que nos dijeron los comensales</h2>
+  <div class="obj"><b>Objetivo</b>Conocer cómo nos calificaron y qué es lo que más les molesta.</div>
+  <div class="facts">
+    <div class="fact"><b>7.1</b><small>Atención y trato</small></div>
+    <div class="fact"><b>7.2</b><small>Respeto del personal</small></div>
+    <div class="fact"><b>8.0</b><small>Meta en enero</small></div>
+  </div>
+  <div class="q">"Se dirigen de manera grosera y hacen sentir como si nos hicieran el favor."</div>
+  <div class="q">"El trato debe ser igual si eres un auxiliar o un director."</div>
+  <div class="q">"Las que atienden se molestan por agarrar agua."</div>
+  <p>También hubo comentarios buenos: "Son grandiosas cocineras". La cocina se reconoce; lo que hay que subir es el trato.</p>
+  <div class="sum"><b>Para recordar.</b> Nos califican la comida y también cómo los hacemos sentir. La meta para la siguiente encuesta es 8.0.</div>
+</section>
+
+<!-- 4 Cuatro momentos -->
+<section class="step">
+  <p class="k">Lección 3</p>
+  <h2>Los cuatro momentos con cada comensal</h2>
+  <div class="obj"><b>Objetivo</b>Saber qué hacer en cada momento, desde que llega hasta que se va.</div>
+  <ol class="moments">
+    <li><div><b>Recibir</b><span>Saluda y mira a la persona. "Buenas tardes, ¿qué le sirvo?" La sonrisa se nota en los ojos, aunque traigas cubrebocas.</span></div></li>
+    <li><div><b>Servir</b><span>Explica las opciones si dudan. Porción completa y bien presentada, igual para todos.</span></div></li>
+    <li><div><b>Resolver</b><span>Si piden algo, ayuda a encontrar una opción. Si no se puede, explica con amabilidad y ofrece otra cosa.</span></div></li>
+    <li><div><b>Despedir</b><span>"Provecho." Una palabra basta para cerrar bien.</span></div></li>
+  </ol>
+  <div class="note"><b>No les hacemos un favor.</b> La empresa contrató este servicio para su gente, y atenderlos bien es nuestro trabajo.</div>
+  <div class="sum"><b>Para recordar.</b> Recibir, servir, resolver y despedir.</div>
+</section>
+
+<!-- 5 Trato igual -->
+<section class="step">
+  <p class="k">Lección 4</p>
+  <h2>El mismo trato para todos</h2>
+  <div class="obj"><b>Objetivo</b>Atender sin preferencias, sin importar el puesto de la persona.</div>
+  <ul class="chk">
+    <li>Misma porción, mismo saludo y misma paciencia para todos.</li>
+    <li>No apartar comida ni porciones más grandes para conocidos.</li>
+    <li>Respetar el orden de la fila, sin importar el puesto.</li>
+    <li>No comentar entre nosotras sobre los comensales mientras están en la barra.</li>
+    <li>No hacer caras ni suspirar cuando alguien pide algo.</li>
+  </ul>
+  <div class="note">El contrato con el cliente lo pide así: atender con <b>respeto, sin discriminación, sin preferencias, con cordialidad y eficiencia</b>.</div>
+  <div class="sum"><b>Para recordar.</b> Auxiliar o director: mismo plato, mismo trato.</div>
+</section>
+
+<!-- 6 Cómo decirlo -->
+<section class="step">
+  <p class="k">Lección 5</p>
+  <h2>Lo mismo, dicho mejor</h2>
+  <div class="obj"><b>Objetivo</b>Cambiar frases que suenan groseras por frases que ofrecen una opción.</div>
+  <div class="pair"><div class="no">"Ya se acabó."</div><div class="si">"Se terminó el pollo, pero hoy tenemos tinga y el guisado de verduras. ¿Cuál le sirvo?"</div></div>
+  <div class="pair"><div class="no">"No se puede."</div><div class="si">"Esa regla la puso la empresa, por eso no puedo. Lo que sí puedo es…"</div></div>
+  <div class="pair"><div class="no">"Agarre su agua y ya."</div><div class="si">"Claro, aquí tiene su agua."</div></div>
+  <div class="pair"><div class="no">"Es lo que hay."</div><div class="si">"Hoy el menú es este. Su comentario se lo paso a mi supervisor."</div></div>
+  <div class="sum"><b>Para recordar.</b> Nunca termines en un "no": termina en una opción.</div>
+</section>
+
+<!-- 7 Quejas -->
+<section class="step">
+  <p class="k">Lección 6</p>
+  <h2>Cuando alguien se queja</h2>
+  <div class="obj"><b>Objetivo</b>Atender una queja sin discutir y sin que se quede sin respuesta.</div>
+  <div class="steps4">
+    <div><b>1. Escucha</b><span>Deja que termine. No interrumpas.</span></div>
+    <div><b>2. Agradece</b><span>"Gracias por decirnos."</span></div>
+    <div><b>3. Resuelve</b><span>Si puedes, en ese momento: calentar, cambiar, servir otra opción.</span></div>
+    <div><b>4. Avisa</b><span>Si no se puede, avisa a Mario ese mismo día.</span></div>
+  </div>
+  <div class="note"><b>Nunca discutas</b> en la barra, aunque la persona no tenga razón. Eso se aclara después, con tu supervisor.</div>
+  <div class="sum"><b>Para recordar.</b> Escucha, agradece, resuelve, avisa.</div>
+</section>
+
+<!-- 8 Equipo -->
+<section class="step">
+  <p class="k">Lección 7</p>
+  <h2>La línea es trabajo de equipo</h2>
+  <div class="obj"><b>Objetivo</b>Que nadie espere de más y que lo que se sirve sea lo que se prometió.</div>
+  <ul class="chk">
+    <li>Todo montado antes de la hora, para servir puntual a las 13:00.</li>
+    <li>En la hora de más gente, dos sirven y una resurte.</li>
+    <li>Si ves fila, apoya sin que te lo pidan.</li>
+    <li>Uniforme limpio, cubrebocas y malla siempre.</li>
+    <li>Lo que se sirve es lo que dice el menú enviado. Si algo cambia, avisa a Mario antes de las 12:00.</li>
+  </ul>
+  <div class="sum"><b>Para recordar.</b> Puntuales, en equipo y con el menú prometido.</div>
+</section>
+
+<!-- 9 Memoria -->
+<section class="step">
+  <p class="k">Lección 8</p>
+  <h2>Guárdalo en tu memoria: el comedor como mapa</h2>
+  <div class="obj"><b>Objetivo</b>Usar una técnica de memoria para no olvidar los cuatro momentos ni los pasos de una queja.</div>
+  <p>Lo más fácil de recordar es lo que colocas en un lugar que conoces bien. Tú conoces el comedor de memoria. Vamos a dejar cada momento en un lugar, con una imagen exagerada, porque lo exagerado no se olvida.</p>
+  <ol class="palace">
+    <li><span class="pl">Lugar 1 · La entrada de la fila</span><b>Recibir</b><span>Un tapete gigante que grita "¡Buenas tardes!" cada vez que alguien lo pisa. Tú saludas antes que el tapete.</span></li>
+    <li><span class="pl">Lugar 2 · La barra caliente</span><b>Servir</b><span>Una báscula del tamaño de una mesa, con el director y el auxiliar encima, cada uno con un plato idéntico.</span></li>
+    <li><span class="pl">Lugar 3 · Las jarras de agua</span><b>Resolver</b><span>Una jarra enorme que se sirve sola en cuanto alguien pide algo. Así de rápido ofreces una opción.</span></li>
+    <li><span class="pl">Lugar 4 · La salida</span><b>Despedir</b><span>Una puerta que no abre hasta que alguien dice "provecho".</span></li>
+  </ol>
+  <div class="note">Para las quejas, imagina una <b>oreja gigante</b> que escucha, una <b>reverencia</b> que agradece, un <b>plato humeante</b> que resuelve y un <b>teléfono enorme</b> para llamar a Mario.</div>
+</section>
+
+<!-- 10 Ejercicio -->
+<section class="step" id="s-rc">
+  <p class="k">Ejercicio de memoria</p>
+  <h2>Recorre el comedor sin ver</h2>
+  <p>Toca los momentos en el orden en que aparecen en el comedor, de la entrada a la salida.</p>
+  <div class="slot" data-i="0"><b>Entrada</b><span></span></div>
+  <div class="slot" data-i="1"><b>Barra</b><span></span></div>
+  <div class="slot" data-i="2"><b>Jarras</b><span></span></div>
+  <div class="slot" data-i="3"><b>Salida</b><span></span></div>
+  <div class="chips" id="chips"></div>
+  <p class="small" id="rch" style="margin-top:10px"></p>
+</section>
+
+<!-- 11 Quiz -->
+<section class="step" id="s-quiz">
+  <p class="k">Repaso</p>
+  <h2 id="qt">Pregunta 1</h2>
+  <p id="qq" style="font-weight:600;color:var(--ink)"></p>
+  <div id="qo"></div>
+  <div class="fb" id="qf"></div>
+</section>
+
+<!-- 12 Resultado -->
+<section class="step" id="s-res">
+  <p class="k">Resultado</p>
+  <h2 id="rt"></h2>
+  <div class="score" id="rs"></div>
+  <p id="rm" class="small"></p>
+  <button class="btn ghost wide" id="again" type="button">Repasar y volver a contestar</button>
+  <div id="passBox">
+    <label for="nm">Tu nombre completo</label>
+    <input type="text" id="nm" autocomplete="name" placeholder="Nombre y apellidos">
+    <label>Mis compromisos</label>
+    <div class="commit"><input type="checkbox" id="c1"><span>Saludo y despido a cada comensal.</span></div>
+    <div class="commit"><input type="checkbox" id="c2"><span>Trato igual a todos, sin importar su puesto.</span></div>
+    <div class="commit"><input type="checkbox" id="c3"><span>Ante una queja escucho, agradezco, resuelvo o aviso. Nunca discuto.</span></div>
+    <p class="small" id="wah">Escribe tu nombre y marca los tres compromisos para recibir tu constancia.</p>
+  </div>
+</section>
+
+<!-- 13 Constancia -->
+<section class="step" id="s-cert">
+  <div class="cert">
+    <img src="LOGO" alt="Ramar">
+    <div class="t">Constancia de capacitación</div>
+    <p style="margin-top:10px">Se hace constar que</p>
+    <div class="nm" id="cn"></div>
+    <p>acreditó el <b>Módulo 1 · Trato al comensal</b> del Programa de Formación Ramar "Servicio con hospitalidad".</p>
+    <div class="meta"><div><b id="cs"></b>Calificación</div><div><b id="cd"></b>Fecha</div><div><b id="cf"></b>Folio</div></div>
+    <p class="small" style="margin-top:14px">Comedor Industrial Ramar · Bienestar para su fuerza laboral</p>
+  </div>
+  <div class="noprint">
+    <p><b>Último paso:</b> registra tu capacitación con tu firma. Se abre una hoja para firmar con el dedo; ahí solo firmas y das "Enviar mi registro".</p>
+    <a class="btn reg wide" id="reg" href="#" target="_blank" rel="noopener">Registrar mi capacitación con mi firma</a>
+    <button class="btn ghost wide" id="print" type="button" style="flex:none">Guardar o imprimir mi constancia</button>
+    <label>Para que no se te olvide</label>
+    <p class="small" style="margin:0">Repasa el comedor en tu mente y vuelve a abrir el curso en estos días:</p>
+    <div class="spaced"><div><b>1</b>mañana</div><div><b>3</b>días</div><div><b>7</b>días</div><div><b>21</b>días</div></div>
+  </div>
+</section>
+</main>
+
+<nav><div class="in">
+  <button class="btn ghost" id="back" type="button">Atrás</button>
+  <button class="btn" id="next" type="button">Empezar</button>
+</div></nav>
+
+<script>
+(function(){
+var TALLY='https://tally.so/r/VpJ1eE';
+var MODULO='Módulo 1 · Trato al comensal';
+var COMEDOR='IPS';
+var ROSTER=ROSTER_JSON;
+var PASS=8;
+var Q=[
+ {q:"¿Por qué decimos que los comensales son clientes y no visitas?",o:["Porque llegan todos los días","Porque cada comida la pagan entre la empresa y ellos","Porque así lo dice el reglamento"],a:1,f:"Cada persona que llega a la barra está pagando por lo que le servimos."},
+ {q:"¿De qué depende que sigamos en un comedor?",o:["Solo del precio","De lo que contesta la gente cuando la empresa pregunta cómo la atendemos","De que el menú sea largo"],a:1,f:"La encuesta es la voz del cliente. Atender bien es cuidar nuestro trabajo."},
+ {q:"Llega un comensal y no sabes si es auxiliar o director. ¿Cómo lo atiendes?",o:["Depende del puesto que tenga","Igual que a todos: saludo, porción completa y amabilidad","Rápido, para que avance la fila"],a:1,f:"Mismo plato, mismo trato. Así lo pide el contrato y así lo pidieron los comensales."},
+ {q:"Se terminó el pollo y alguien lo pide. ¿Qué le dices?",o:["\"Ya se acabó.\"","\"Es lo que hay.\"","\"Se terminó el pollo, pero hoy tenemos estas opciones. ¿Cuál le sirvo?\""],a:2,f:"Nunca termines en un \"no\": termina en una opción."},
+ {q:"Alguien se queja de que su comida está fría. ¿Qué haces primero?",o:["Le explico que no es mi culpa","Lo escucho sin interrumpir","Le digo que vaya con su jefe"],a:1,f:"Escucha, agradece, resuelve y avisa."},
+ {q:"Un comensal pide agua. ¿Cuál es la mejor respuesta?",o:["\"Claro, aquí tiene su agua.\"","Servirla sin decir nada","\"¿Otra vez?\""],a:0,f:"Varios comentarios de la encuesta fueron por el agua."},
+ {q:"Un comensal se molesta por una regla de la empresa que no puedes cambiar. ¿Qué haces?",o:["Discuto hasta que entienda","Le explico con amabilidad que es regla de la empresa y le ofrezco lo que sí puedo hacer","Lo ignoro"],a:1,f:"No discutimos en la barra. Explicamos con calma y ofrecemos una alternativa."},
+ {q:"Hay mucha fila y tu compañera está sola sirviendo. ¿Qué haces?",o:["Sigo con lo mío","Le ayudo a servir sin que me lo pida","Le digo que se apure"],a:1,f:"En la hora de más gente, dos sirven y una resurte."},
+ {q:"Un conocido te pide más carne que a los demás. ¿Qué haces?",o:["Le sirvo un poco más, es mi amigo","Le sirvo la misma porción que a todos, con amabilidad","Le digo que no frente a todos"],a:1,f:"Las porciones son iguales para todos. Eso también es trato justo."},
+ {q:"En el mapa del comedor, ¿qué momento está en las jarras de agua?",o:["Recibir","Resolver","Despedir"],a:1,f:"Entrada: recibir. Barra: servir. Jarras: resolver. Salida: despedir."}
+];
+var M=['Recibir','Servir','Resolver','Despedir'];
+function $(id){return document.getElementById(id)}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function rid(){var s='';var c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';for(var i=0;i<8;i++)s+=c.charAt(Math.floor(Math.random()*c.length));return s}
+// identidad
+var params=new URLSearchParams(location.search);
+var code=(params.get('p')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'');
+var valid=Object.prototype.hasOwnProperty.call(ROSTER,code);var person=valid?ROSTER[code]:'';
+var dev=store('ramar-dev');if(!dev){dev='CEL-'+rid();store('ramar-dev',dev)}
+function hash(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))|0}return ('00000000'+(h>>>0).toString(16)).slice(-8).toUpperCase()}
+var ua=navigator.userAgent||'';
+var plat=/iPhone|iPad/.test(ua)?'iPhone':(/Android/.test(ua)?'Android':(/Windows/.test(ua)?'Windows':(/Mac/.test(ua)?'Mac':'Otro')));
+var model='';var m=ua.match(/Android [\d.]+; ([^;)]+)/);if(m)model=m[1].trim();var iv=ua.match(/OS (\d+)_/);
+var equipo=plat+(model?' '+model:'')+(iv&&plat==='iPhone'?' iOS '+iv[1]:'')+' · pantalla '+screen.width+'x'+screen.height;
+var huella=hash(ua+'|'+screen.width+'x'+screen.height+'|'+(navigator.language||'')+'|'+(Intl.DateTimeFormat().resolvedOptions().timeZone||''));
+var start=parseInt(store('ramar-m1-start')||'0',10);if(!start){start=Date.now();store('ramar-m1-start',String(start))}
+var attempts=parseInt(store('ramar-m1-att')||'0',10);
+var who=$('whoBox');
+if(valid&&person){who.innerHTML='';var b=document.createElement('b');b.textContent=person;who.appendChild(document.createTextNode('Esta capacitación es para '));who.appendChild(b);who.appendChild(document.createTextNode('. Si no eres tú, avisa a tu supervisor.'))}
+else if(valid){who.textContent='Tu liga personal está activa (código '+code+'). Al terminar, tu registro queda a tu nombre.'}
+else{who.textContent='Abriste el curso sin tu liga personal. Puedes tomarlo, pero pide a tu supervisor tu liga para que quede registrado a tu nombre.'}
+// navegación
+var steps=[].slice.call(document.querySelectorAll('.step'));
+var RC=steps.indexOf($('s-rc')),QI=steps.indexOf($('s-quiz')),RI=steps.indexOf($('s-res')),CI=steps.indexOf($('s-cert'));
+var cur=0,qi=0,score=0,answered=false,rcPos=0,passed=false;
+var next=$('next'),back=$('back');
+function show(i){
+  steps.forEach(function(s,k){s.classList.toggle('on',k===i)});cur=i;
+  $('prog').style.width=Math.round(i/(steps.length-1)*100)+'%';
+  back.disabled=(i===0||i===RI||i===CI);
+  document.querySelector('nav').style.display=(i===CI)?'none':'';
+  next.disabled=false;
+  next.textContent=i===0?'Empezar':(i===RC-1?'Ir al ejercicio':(i===RC?'Ir al repaso':(i===RI?'Ver mi constancia':'Siguiente')));
+  if(i===RC)renderRC();
+  if(i===QI)renderQ();
+  if(i===RI)renderR();
+  if(i===CI)renderC();
+  window.scrollTo(0,0);
+  if(i<RC)store('ramar-m1-step',String(i));
+}
+function renderRC(){
+  rcPos=0;var box=$('chips');box.innerHTML='';
+  [].forEach.call(document.querySelectorAll('.slot'),function(s){s.classList.remove('ok');s.querySelector('span').textContent=''});
+  M.slice().sort(function(){return Math.random()-.5}).forEach(function(t){
+    var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;
+    b.addEventListener('click',function(){
+      if(t===M[rcPos]){var s=document.querySelector('.slot[data-i="'+rcPos+'"]');s.classList.add('ok');s.querySelector('span').textContent=t;b.disabled=true;rcPos++;if(rcPos===4){next.disabled=false;$('rch').textContent='¡Muy bien! Recorriste el comedor completo.'}}
+      else{b.classList.add('bad');setTimeout(function(){b.classList.remove('bad')},600)}
+    });box.appendChild(b)});
+  next.disabled=true;$('rch').textContent='Si te equivocas, no pasa nada: vuelve a recorrer el comedor en tu mente.';
+}
+function renderQ(){
+  var it=Q[qi];answered=false;next.disabled=true;
+  $('qt').textContent='Pregunta '+(qi+1)+' de '+Q.length;$('qq').textContent=it.q;
+  var box=$('qo');box.innerHTML='';
+  it.o.forEach(function(t,k){var b=document.createElement('button');b.className='opt';b.type='button';b.textContent=t;b.addEventListener('click',function(){pick(k,b)});box.appendChild(b)});
+  $('qf').className='fb';$('qf').textContent='';
+  next.textContent=qi===Q.length-1?'Ver mi resultado':'Siguiente pregunta';
+}
+function pick(k,b){
+  if(answered)return;answered=true;var it=Q[qi];
+  var opts=document.querySelectorAll('#qo .opt');opts[it.a].classList.add('right');
+  if(k===it.a)score++;else b.classList.add('wrong');
+  $('qf').textContent=(k===it.a?'Correcto. ':'La respuesta correcta está en verde. ')+it.f;$('qf').className='fb on';
+  next.disabled=false;
+}
+function renderR(){
+  passed=score>=PASS;
+  $('rs').textContent=score+'/'+Q.length;
+  $('rt').textContent=passed?'¡Aprobaste el módulo!':'Te faltó poco';
+  $('rm').textContent=passed?'Muy bien. Completa tus datos para recibir tu constancia.':'Necesitas '+PASS+' respuestas correctas. Repasa las lecciones y vuelve a contestar; no hay límite de intentos.';
+  $('passBox').style.display=passed?'block':'none';
+  $('again').style.display=passed?'none':'flex';
+  if(person&&!$('nm').value)$('nm').value=person;
+  upd();
+}
+function ok(){return $('nm').value.trim().length>4&&['c1','c2','c3'].every(function(id){return $(id).checked})}
+function upd(){
+  var good=passed&&ok();
+  next.disabled=cur===RI&&!good;
+  $('wah').style.display=good?'none':'block';
+}
+function fecha(){return new Date().toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'})}
+function renderC(){
+  var n=$('nm').value.trim();
+  var d=new Date();var ymd=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+  var folio='M1-'+(code||'SINLIGA')+'-'+ymd;
+  $('cn').textContent=n;$('cs').textContent=score+'/'+Q.length;$('cd').textContent=fecha();$('cf').textContent=folio;
+  var mins=Math.max(1,Math.round((Date.now()-start)/60000));
+  var q={nombre:n,codigo:code||'SIN LIGA',modulo:MODULO,comedor:COMEDOR,calificacion:String(score),preguntas:String(Q.length),intentos:String(attempts),minutos:String(mins),dispositivo:dev+' · huella '+huella,equipo:equipo,compromisos:'Saludo y despido; trato igual a todos; quejas sin discutir · folio '+folio};
+  var u=TALLY+'?'+Object.keys(q).map(function(k){return k+'='+encodeURIComponent(q[k])}).join('&');
+  $('reg').href=u;
+}
+['nm'].forEach(function(id){$(id).addEventListener('input',upd)});
+['c1','c2','c3'].forEach(function(id){$(id).addEventListener('change',upd)});
+$('again').addEventListener('click',function(){show(2)});
+$('print').addEventListener('click',function(){try{window.print()}catch(e){}});
+next.addEventListener('click',function(){
+  if(cur===QI){if(!answered)return;if(qi<Q.length-1){qi++;renderQ();window.scrollTo(0,0)}else{show(RI)}return}
+  if(cur===RC){qi=0;score=0;attempts++;store('ramar-m1-att',String(attempts))}
+  if(cur===RI&&!(passed&&ok()))return;
+  show(Math.min(cur+1,steps.length-1));
+});
+back.addEventListener('click',function(){if(cur>0&&cur!==RI&&cur!==CI)show(cur===QI?RC:cur-1)});
+var s0=parseInt(store('ramar-m1-step')||'0',10);show(s0>0&&s0<RC?s0:0);
+})();
+</script>
+</body>
+</html>
