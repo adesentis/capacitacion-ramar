@@ -141,6 +141,7 @@ nav .in{max-width:640px;margin:0 auto;display:flex;gap:10px}
     <p>Módulo 1 · Trato al comensal</p>
   </div>
   <div class="who" id="whoBox"></div>
+  <button class="btn ghost wide" id="resume" type="button" style="display:none"></button>
   <div class="letter">
     <p>Bienvenida, bienvenido a este programa. En Ramar decimos que damos <b>bienestar para la fuerza laboral</b> de nuestros clientes. La comida es una parte; la otra es cómo la servimos. Este programa es para que todas y todos sepamos hacerlo de la mejor manera, y para que lo que aprendas te sirva aquí y en cualquier trabajo.</p>
     <div class="sig">Alfredo Desentis<span>Dirección General · Comedor Industrial Ramar</span></div>
@@ -475,7 +476,11 @@ next.addEventListener('click',function(){
   show(Math.min(cur+1,steps.length-1));
 });
 back.addEventListener('click',function(){if(cur>0&&cur!==RI&&cur!==CI)show(cur===QI?RC:cur-1)});
-var s0=parseInt(store('ramar-m1-step')||'0',10);show(s0>0&&s0<RC?s0:0);
+try{history.scrollRestoration='manual'}catch(e){}
+var s0=parseInt(store('ramar-m1-step')||'0',10);
+show(0);
+if(s0>1&&s0<RC){var rb=$('resume');rb.style.display='flex';rb.textContent='Continuar donde me quedé';rb.addEventListener('click',function(){show(s0)})}
+window.addEventListener('load',function(){window.scrollTo(0,0)});
 })();
 </script>
 </body>
